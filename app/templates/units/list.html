@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h1>Unidades</h1><a class="button" href="{{ url_for('units.create_unit') }}">Nova unidade</a></div>
+<table>
+<thead><tr><th>Bloco</th><th>Unidade</th><th>Fração</th><th>Vagas</th><th>Moradores</th><th></th></tr></thead>
+<tbody>
+{% for u in units %}
+<tr>
+<td>{{ u.block }}</td><td>{{ u.number }}</td><td>{{ "%.2f"|format(u.fraction) }}</td>
+<td>{{ u.parking_spots }}</td><td>{{ u.residents|length }}</td>
+<td>
+<form method="post" action="{{ url_for('units.delete_unit', unit_id=u.id) }}" onsubmit="return confirm('Excluir unidade?')">
+<button class="danger-btn">Excluir</button>
+</form>
+</td>
+</tr>
+{% else %}<tr><td colspan="6">Nenhuma unidade cadastrada.</td></tr>{% endfor %}
+</tbody>
+</table>
+{% endblock %}

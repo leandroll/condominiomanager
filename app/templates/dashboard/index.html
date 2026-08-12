@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="cards">
+  <div class="card"><span>Unidades</span><strong>{{ units }}</strong></div>
+  <div class="card"><span>Moradores ativos</span><strong>{{ residents }}</strong></div>
+  <div class="card"><span>Ocorrências abertas</span><strong>{{ open_occurrences }}</strong></div>
+  <div class="card"><span>Visitantes no condomínio</span><strong>{{ visitors_inside }}</strong></div>
+  <div class="card"><span>Valores em aberto</span><strong>{{ pending_total }}</strong></div>
+  <div class="card"><span>Cobranças atrasadas</span><strong>{{ late_fees }}</strong></div>
+</div>
+
+<h2>Ocorrências recentes</h2>
+<table>
+  <thead><tr><th>Título</th><th>Categoria</th><th>Status</th><th>Unidade</th></tr></thead>
+  <tbody>
+  {% for o in recent_occurrences %}
+    <tr>
+      <td>{{ o.title }}</td>
+      <td>{{ o.category }}</td>
+      <td><span class="badge">{{ o.status }}</span></td>
+      <td>{{ o.unit.display_name if o.unit else "-" }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4">Nenhuma ocorrência cadastrada.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

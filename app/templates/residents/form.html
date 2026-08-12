@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Novo morador</h1>
+<form method="post" class="form-card">
+<label>Nome</label><input name="name" required>
+<label>CPF</label><input name="cpf">
+<label>Telefone</label><input name="phone">
+<label>E-mail</label><input name="email" type="email">
+<label>Unidade</label>
+<select name="unit_id" required>
+{% for u in units %}<option value="{{ u.id }}">{{ u.display_name }}</option>{% endfor %}
+</select>
+<label class="checkbox"><input type="checkbox" name="is_owner"> Proprietário da unidade</label>
+<button>Salvar</button>
+</form>
+{% endblock %}

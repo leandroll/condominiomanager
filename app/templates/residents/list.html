@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h1>Moradores</h1><a class="button" href="{{ url_for('residents.create_resident') }}">Novo morador</a></div>
+<table>
+<thead><tr><th>Nome</th><th>Unidade</th><th>Telefone</th><th>E-mail</th><th>Perfil</th></tr></thead>
+<tbody>
+{% for r in residents %}
+<tr><td>{{ r.name }}</td><td>{{ r.unit.display_name }}</td><td>{{ r.phone or "-" }}</td><td>{{ r.email or "-" }}</td><td>{{ "Proprietário" if r.is_owner else "Morador" }}</td></tr>
+{% else %}<tr><td colspan="5">Nenhum morador cadastrado.</td></tr>{% endfor %}
+</tbody>
+</table>
+{% endblock %}

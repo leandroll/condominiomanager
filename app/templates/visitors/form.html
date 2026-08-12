@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Entrada de visitante</h1>
+<form method="post" class="form-card">
+<label>Nome</label><input name="name" required>
+<label>Documento</label><input name="document">
+<label>Placa do veículo</label><input name="vehicle_plate">
+<label>Destino</label>
+<select name="unit_id" required>{% for u in units %}<option value="{{ u.id }}">{{ u.display_name }}</option>{% endfor %}</select>
+<button>Registrar entrada</button>
+</form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Nova ocorrência</h1>
+<form method="post" class="form-card">
+<label>Título</label><input name="title" required>
+<label>Categoria</label>
+<select name="category">
+<option>GERAL</option><option>BARULHO</option><option>MANUTENÇÃO</option><option>SEGURANÇA</option><option>CONVIVÊNCIA</option>
+</select>
+<label>Unidade relacionada</label>
+<select name="unit_id"><option value="">Sem unidade específica</option>{% for u in units %}<option value="{{ u.id }}">{{ u.display_name }}</option>{% endfor %}</select>
+<label>Descrição</label><textarea name="description" rows="6" required></textarea>
+<button>Registrar</button>
+</form>
+{% endblock %}

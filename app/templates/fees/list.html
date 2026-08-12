@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h1>Financeiro</h1><a class="button" href="{{ url_for('fees.create_fee') }}">Nova cobrança</a></div>
+<table>
+<thead><tr><th>Unidade</th><th>Descrição</th><th>Referência</th><th>Vencimento</th><th>Valor</th><th>Status</th><th></th></tr></thead>
+<tbody>
+{% for f in fees %}
+<tr>
+<td>{{ f.unit.display_name }}</td><td>{{ f.description }}</td><td>{{ f.reference_month }}</td>
+<td>{{ f.due_date.strftime("%d/%m/%Y") }}</td><td>{{ money(f.amount) }}</td>
+<td><span class="badge status-{{ f.status|lower }}">{{ f.status }}</span></td>
+<td>
+{% if f.status != "PAGO" %}
+<form method="post" action="{{ url_for('fees.pay_fee', fee_id=f.id) }}"><button>Registrar pagamento</button></form>
+{% endif %}
+</td>
+</tr>
+{% else %}<tr><td colspan="7">Nenhuma cobrança cadastrada.</td></tr>{% endfor %}
+</tbody>
+</table>
+{% endblock %}

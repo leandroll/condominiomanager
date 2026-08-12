@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h1>Ocorrências</h1><a class="button" href="{{ url_for('occurrences.create_occurrence') }}">Nova ocorrência</a></div>
+<table>
+<thead><tr><th>Data</th><th>Título</th><th>Categoria</th><th>Unidade</th><th>Status</th><th></th></tr></thead>
+<tbody>
+{% for o in occurrences %}
+<tr>
+<td>{{ o.created_at.strftime("%d/%m/%Y %H:%M") }}</td><td>{{ o.title }}</td><td>{{ o.category }}</td>
+<td>{{ o.unit.display_name if o.unit else "-" }}</td><td>{{ o.status }}</td>
+<td>{% if o.status == "ABERTA" %}<form method="post" action="{{ url_for('occurrences.resolve_occurrence', occurrence_id=o.id) }}"><button>Resolver</button></form>{% endif %}</td>
+</tr>
+<tr class="detail-row"><td></td><td colspan="5">{{ o.description }}</td></tr>
+{% else %}<tr><td colspan="6">Nenhuma ocorrência cadastrada.</td></tr>{% endfor %}
+</tbody>
+</table>
+{% endblock %}

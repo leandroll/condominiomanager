@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Nova cobrança</h1>
+<form method="post" class="form-card">
+<label>Unidade</label>
+<select name="unit_id" required>{% for u in units %}<option value="{{ u.id }}">{{ u.display_name }}</option>{% endfor %}</select>
+<label>Descrição</label><input name="description" value="Taxa condominial" required>
+<label>Mês de referência</label><input name="reference_month" type="month" required>
+<label>Valor</label><input name="amount" type="number" min="0" step="0.01" required>
+<label>Vencimento</label><input name="due_date" type="date" required>
+<button>Salvar</button>
+</form>
+{% endblock %}

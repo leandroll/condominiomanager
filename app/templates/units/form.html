@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Nova unidade</h1>
+<form method="post" class="form-card">
+<label>Bloco</label><input name="block" required>
+<label>Número</label><input name="number" required>
+<label>Fração ideal</label><input name="fraction" type="number" step="0.01" value="1.00">
+<label>Vagas de garagem</label><input name="parking_spots" type="number" min="0" value="0">
+<label>Observações</label><textarea name="notes"></textarea>
+<button>Salvar</button>
+</form>
+{% endblock %}

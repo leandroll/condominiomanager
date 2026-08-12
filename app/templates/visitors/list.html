@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h1>Visitantes</h1><a class="button" href="{{ url_for('visitors.visitor_entry') }}">Registrar entrada</a></div>
+<table>
+<thead><tr><th>Nome</th><th>Unidade</th><th>Documento</th><th>Placa</th><th>Entrada</th><th>Saída</th><th></th></tr></thead>
+<tbody>
+{% for v in visitors %}
+<tr>
+<td>{{ v.name }}</td><td>{{ v.unit.display_name }}</td><td>{{ v.document or "-" }}</td><td>{{ v.vehicle_plate or "-" }}</td>
+<td>{{ v.entry_at.strftime("%d/%m/%Y %H:%M") }}</td><td>{{ v.exit_at.strftime("%d/%m/%Y %H:%M") if v.exit_at else "No condomínio" }}</td>
+<td>{% if not v.exit_at %}<form method="post" action="{{ url_for('visitors.visitor_exit', visitor_id=v.id) }}"><button>Registrar saída</button></form>{% endif %}</td>
+</tr>
+{% else %}<tr><td colspan="7">Nenhum visitante registrado.</td></tr>{% endfor %}
+</tbody>
+</table>
+{% endblock %}
